@@ -42,7 +42,7 @@ Base.metadata.create_all(
 app.add_middleware(
     CORSMiddleware,
 
-    allow_origins=["*"],
+    allow_origins=["https://nexus-fullstack-website-1.onrender.com"],
 
     allow_credentials=True,
 
