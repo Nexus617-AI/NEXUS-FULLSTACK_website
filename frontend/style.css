@@ -194,6 +194,8 @@ textarea {
     opacity: 0.15;
 
     border-radius: 50%;
+
+    pointer-events: none;
 }
 
 
@@ -210,6 +212,9 @@ textarea {
     align-items: center;
 
     padding-top: 80px;
+
+    position: relative;
+    z-index: 1;
 }
 
 
