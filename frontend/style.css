@@ -202,7 +202,8 @@ textarea {
     display: grid;
 
     grid-template-columns:
-        1fr 1fr;
+        minmax(0, 1fr)
+        minmax(0, 1fr);
 
     gap: 80px;
 
@@ -344,6 +345,10 @@ textarea {
     border-radius: 16px;
 
     overflow: hidden;
+
+    width: 100%;
+    max-width: 100%;
+    min-width: 0;
 
     box-shadow:
         0 30px 80px
@@ -854,26 +859,80 @@ footer {
     }
 
 
+    .hero-content {
+        gap: 40px;
+    }
+
+
     .hero h1 {
 
-        font-size: 48px;
+        font-size: clamp(
+            36px,
+            10.5vw,
+            60px
+        );
 
         letter-spacing: -2px;
+
+        overflow-wrap: anywhere;
     }
 
 
     .hero-description {
+
         font-size: 16px;
+
+        max-width: 100%;
+    }
+
+
+    .hero-card {
+
+        width: 100%;
+
+        min-width: 0;
+    }
+
+
+    .terminal {
+
+        width: 100%;
+
+        max-width: 100%;
+
+        min-width: 0;
+
+        transform: rotate(1deg);
+    }
+
+
+    .terminal-body {
+
+        padding: 24px;
+
+        font-size: 14px;
+
+        overflow-x: auto;
     }
 
 
     .stats {
+
         grid-template-columns: 1fr;
     }
 
 
     .hero-buttons {
+
         flex-direction: column;
+
+        width: 100%;
+    }
+
+
+    .button {
+
+        width: 100%;
     }
 
 
@@ -882,6 +941,38 @@ footer {
         flex-direction: column;
 
         gap: 10px;
+    }
+
+}
+
+
+
+@media (max-width: 360px) {
+
+    .hero h1 {
+        font-size: 36px;
+        letter-spacing: -1.5px;
+    }
+
+
+    .hero-description {
+        font-size: 15px;
+    }
+
+
+    .terminal-body {
+        padding: 20px;
+        font-size: 13px;
+    }
+
+
+    .section {
+        padding: 80px 0;
+    }
+
+
+    .cta {
+        padding: 90px 0;
     }
 
 }
