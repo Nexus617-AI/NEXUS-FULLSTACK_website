@@ -1,7 +1,12 @@
+import os
+import secrets
+
 from fastapi import Depends
 from fastapi import FastAPI
 from fastapi import HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.security import HTTPAuthorizationCredentials
+from fastapi.security import HTTPBearer
 
 from sqlalchemy.orm import Session
 
@@ -149,12 +154,56 @@ def create_message(
 
 
 # ==========================================
-# GET ALL MESSAGES
+# ADMIN AUTH
+# ==========================================
+# Messages contain visitors' names and emails,
+# so reading them requires the ADMIN_TOKEN
+# from the environment:
+#
+#   Authorization: Bearer <ADMIN_TOKEN>
+#
+# If ADMIN_TOKEN is not set, reading is disabled.
+
+bearer_scheme = HTTPBearer(
+    auto_error=False
+)
+
+
+def require_admin(
+    credentials: HTTPAuthorizationCredentials | None = Depends(bearer_scheme)
+):
+
+    admin_token = os.getenv("ADMIN_TOKEN", "")
+
+
+    if not admin_token:
+
+        raise HTTPException(
+            status_code=404,
+            detail="Not Found"
+        )
+
+
+    if credentials is None or not secrets.compare_digest(
+        credentials.credentials.encode(),
+        admin_token.encode()
+    ):
+
+        raise HTTPException(
+            status_code=401,
+            detail="Unauthorized",
+            headers={"WWW-Authenticate": "Bearer"}
+        )
+
+
+# ==========================================
+# GET ALL MESSAGES (ADMIN ONLY)
 # ==========================================
 
 @app.get(
     "/api/messages",
-    response_model=list[MessageResponse]
+    response_model=list[MessageResponse],
+    dependencies=[Depends(require_admin)]
 )
 def get_messages(
     db: Session = Depends(get_db)
